@@ -44,18 +44,16 @@
   "blocks": [
     {
       "type": "text",
-      "span": "half",
       "kicker": "01 // resumen",
-      "title": "Qué encontramos",
+      "title": "El límite está en separar copas",
       "body": [
-        "Para inventariar bosques con dron hay que separar cada árbol dentro de la nube de puntos. Probamos tres preprocesados semánticos (ninguno, Random Forest con features geométricas y PointNet++) combinados con dos variantes de un Watershed 3D.",
-        "Los dos clasificadores distinguen árbol de no-árbol casi a la perfección (IoU > 0.97), pero el mejor F1 de instancia es 0.209. El cuello de botella no es la semántica: es separar copas que se tocan.",
-        "Random Forest supera a PointNet++ en todas las combinaciones, sin GPU, y sembrar el watershed por densidad de copa mejora al CHM en +47 % y +74 %."
+        "Un inventario forestal con LiDAR necesita contar y medir cada árbol; de eso dependen la estimación de carbono almacenado y el monitoreo de biodiversidad. El escaneo láser desde dron (ULS) captura del orden de 7,000 puntos por metro cuadrado, contra unos 5 del LiDAR aéreo convencional. Aun así, separar automáticamente un árbol de otro sigue abierto en bosques densos, donde las copas se tocan.",
+        "Estos sistemas suelen trabajar en dos pasos: primero clasifican qué puntos son árbol y cuáles suelo o arbustos, y luego reparten los puntos de árbol entre individuos. Diseñamos un experimento 3 × 2 para medir qué paso limita más: tres clasificadores (ninguno, Random Forest y la red neuronal PointNet++) combinados con dos formas de colocar las semillas de un Watershed 3D, el algoritmo que separa los árboles. Lo evaluamos en FOR-instance, un conjunto público de nubes de dron etiquetadas a mano en cinco tipos de bosque.",
+        "La clasificación sale casi perfecta: su IoU, que mide cuánto coincide lo predicho con lo real (1 es coincidencia total), supera 0.97. Pero al separar árboles, el mejor F1, que combina cuántos árboles reales se encontraron y cuántos de los detectados eran correctos, es 0.209. El cuello de botella es separar copas. Random Forest superó a PointNet++ sin GPU, y sembrar por densidad de puntos mejoró entre 47 % y 74 % frente al modelo de alturas del dosel."
       ]
     },
     {
       "type": "metrics",
-      "span": "half",
       "kicker": "02 // F1 de instancia",
       "title": "Resultados en test",
       "note": "F1 de 0 a 1, mostrado como porcentaje. 323 árboles reales.",
@@ -114,20 +112,20 @@
       "type": "stats",
       "items": [
         {
-          "value": "> 0.97",
-          "label": "IoU semántico"
+          "value": "11",
+          "label": "parcelas de prueba"
         },
         {
-          "value": "0.209",
-          "label": "mejor F1 de instancia"
+          "value": "0.811",
+          "label": "mejor F1 en CULS, copas separadas"
         },
         {
-          "value": "+74 %",
-          "label": "por sembrar por densidad"
+          "value": "0.000",
+          "label": "F1 de PointNet++ con CHM en RMIT y TUWIEN"
         },
         {
-          "value": "p = 0.016",
-          "label": "RF supera a PointNet++"
+          "value": "~16 min",
+          "label": "entrenar Random Forest en CPU"
         }
       ]
     },
