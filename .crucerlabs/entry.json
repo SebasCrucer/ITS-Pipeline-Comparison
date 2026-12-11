@@ -1,13 +1,23 @@
 {
-  "$schema": "https://crucerlabs.com/schema/v1.json",
+  "$schema": "https://crucerlabs.com/schema/v2/entry.json",
   "kind": "research",
   "slug": "lidar-its",
-  "title": "Separar árboles en nubes LiDAR densas",
-  "area": "visión 3D · LiDAR",
-  "status": "artículo · 2026",
-  "year": 2026,
+  "name": "Separar árboles en nubes LiDAR densas",
+  "description": "Comparamos cinco formas de segmentar árboles individuales en nubes de dron muy densas. Clasificar qué punto es árbol ya está resuelto; lo difícil es separar una copa de la de al lado.",
   "date": "2026-05",
-  "tagline": "Comparamos cinco formas de segmentar árboles individuales en nubes de dron muy densas. Clasificar qué punto es árbol ya está resuelto; lo difícil es separar una copa de la de al lado.",
+  "keywords": [
+    "visión 3D",
+    "LiDAR"
+  ],
+  "badges": [
+    "artículo · 2026"
+  ],
+  "related": [
+    {
+      "kind": "build",
+      "slug": "truffulidar"
+    }
+  ],
   "links": [
     {
       "label": "leer el PDF ↗",
@@ -18,11 +28,6 @@
       "url": "https://github.com/Cantuuuu/ITS-Pipeline-Comparison"
     }
   ],
-  "highlight": {
-    "value": "0.209",
-    "label": "mejor F1 de instancia",
-    "note": "con IoU semántico > 0.97: el error está en separar copas"
-  },
   "facts": [
     {
       "label": "título original",
@@ -41,6 +46,11 @@
       "value": "FOR-instance V1 · 5 tipos de bosque"
     }
   ],
+  "highlight": {
+    "value": "0.209",
+    "label": "mejor F1 de instancia",
+    "note": "con IoU semántico > 0.97: el error está en separar copas"
+  },
   "blocks": [
     {
       "type": "text",
@@ -53,7 +63,7 @@
       ]
     },
     {
-      "type": "metrics",
+      "type": "bars",
       "kicker": "02 // F1 de instancia",
       "title": "Resultados en test",
       "note": "F1 de 0 a 1, mostrado como porcentaje. 323 árboles reales.",
@@ -86,7 +96,7 @@
       ]
     },
     {
-      "type": "steps",
+      "type": "list",
       "kicker": "03 // método",
       "title": "Un diseño factorial 3 × 2",
       "items": [
@@ -106,7 +116,8 @@
           "title": "Árboles",
           "body": "una instancia por copa"
         }
-      ]
+      ],
+      "numbered": true
     },
     {
       "type": "stats",
@@ -190,12 +201,6 @@
           "handle": "Gabriels114"
         }
       ]
-    }
-  ],
-  "related": [
-    {
-      "kind": "build",
-      "slug": "truffulidar"
     }
   ]
 }
