@@ -1,0 +1,207 @@
+{
+  "$schema": "https://crucerlabs.com/schema/v2/entry.json",
+  "inLanguage": "en",
+  "kind": "research",
+  "slug": "lidar-its",
+  "name": "Separating trees in dense LiDAR point clouds",
+  "description": "We compared five ways to segment individual trees in very dense drone point clouds. Classifying which points are trees is already solved; the hard part is telling one crown from the next.",
+  "date": "2026-05",
+  "keywords": [
+    "3D vision",
+    "LiDAR"
+  ],
+  "badges": [
+    "paper · 2026"
+  ],
+  "related": [
+    {
+      "kind": "build",
+      "slug": "truffulidar"
+    }
+  ],
+  "links": [
+    {
+      "label": "read the PDF ↗",
+      "url": "https://github.com/Cantuuuu/ITS-Pipeline-Comparison/blob/master/paper/entrega/308/308.pdf"
+    },
+    {
+      "label": "code ↗",
+      "url": "https://github.com/Cantuuuu/ITS-Pipeline-Comparison"
+    }
+  ],
+  "facts": [
+    {
+      "label": "original title",
+      "value": "Instance Segmentation, Not Semantics, Limits Individual Tree Detection in Dense ULS Point Clouds"
+    },
+    {
+      "label": "authors",
+      "value": "Arturo Cantú Olivares, Diego Sebastian Cruz Cervantes, Luis Fernando Maldonado, Jesús Gabriel Gudiño Lara, Daniel Cantón Enriquez"
+    },
+    {
+      "label": "institution",
+      "value": "Universidad Autónoma de Querétaro"
+    },
+    {
+      "label": "data",
+      "value": "FOR-instance V1 · 5 forest types"
+    }
+  ],
+  "highlight": {
+    "value": "0.209",
+    "label": "best instance F1",
+    "note": "with semantic IoU > 0.97: the error is in separating crowns"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "kicker": "01 // summary",
+      "title": "The limit is separating crowns",
+      "body": [
+        "A LiDAR forest inventory needs to count and measure every tree; carbon storage estimates and biodiversity monitoring depend on it. Drone laser scanning (ULS) captures on the order of 7,000 points per square meter, against about 5 for conventional airborne LiDAR. Even so, automatically separating one tree from another is still an open problem in dense forests, where crowns touch.",
+        "These systems usually work in two steps: first they classify which points are tree and which are ground or shrubs, and then they split the tree points among individuals. We designed a 3 × 2 experiment to measure which step limits more: three classifiers (none, Random Forest and the PointNet++ neural network) combined with two ways of placing the seeds of a 3D Watershed, the algorithm that separates the trees. We evaluated it on FOR-instance, a public dataset of hand-labeled drone point clouds across five forest types.",
+        "Classification comes out almost perfect: its IoU, which measures how much the prediction overlaps reality (1 is a full match), is above 0.97. But when separating trees, the best F1, which combines how many real trees were found and how many detections were correct, is 0.209. The bottleneck is separating crowns. Random Forest beat PointNet++ without a GPU, and seeding by point density improved results by 47% to 74% over the canopy height model."
+      ]
+    },
+    {
+      "type": "bars",
+      "kicker": "02 // instance F1",
+      "title": "Test results",
+      "note": "F1 from 0 to 1, shown as a percentage. 323 real trees.",
+      "items": [
+        {
+          "label": "RF + density Watershed",
+          "value": "0.209",
+          "pct": 20.9
+        },
+        {
+          "label": "PointNet++ + density",
+          "value": "0.143",
+          "pct": 14.3
+        },
+        {
+          "label": "RF + CHM",
+          "value": "0.142",
+          "pct": 14.2
+        },
+        {
+          "label": "No preprocessing",
+          "value": "0.112",
+          "pct": 11.2
+        },
+        {
+          "label": "PointNet++ + CHM",
+          "value": "0.082",
+          "pct": 8.2
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "03 // method",
+      "title": "A 3 × 2 factorial design",
+      "items": [
+        {
+          "title": "ULS cloud",
+          "body": "drone LiDAR, very dense"
+        },
+        {
+          "title": "Preprocessing",
+          "body": "none, Random Forest or PointNet++"
+        },
+        {
+          "title": "3D Watershed",
+          "body": "seeds by CHM or by density"
+        },
+        {
+          "title": "Trees",
+          "body": "one instance per crown"
+        }
+      ],
+      "numbered": true
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "11",
+          "label": "test plots"
+        },
+        {
+          "value": "0.811",
+          "label": "best F1 on CULS, separated crowns"
+        },
+        {
+          "value": "0.000",
+          "label": "PointNet++ with CHM F1 on RMIT and TUWIEN"
+        },
+        {
+          "value": "~16 min",
+          "label": "to train Random Forest on CPU"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "kicker": "04 // figures",
+      "title": "From the paper",
+      "items": [
+        {
+          "src": "its-pipeline.webp",
+          "caption": "the five pipelines: semantic preprocessing × segmenter"
+        },
+        {
+          "src": "its-resultados.webp",
+          "caption": "instance F1 vs semantic quality by pipeline"
+        },
+        {
+          "src": "its-desacople.webp",
+          "caption": "semantic quality doesn't predict instance quality"
+        },
+        {
+          "src": "its-instancias.webp",
+          "caption": "trees separated by each pipeline, top view"
+        },
+        {
+          "src": "its-semantica.webp",
+          "caption": "RF vs PointNet++ separating tree from ground"
+        },
+        {
+          "src": "its-perfil.webp",
+          "caption": "vertical slice: real vs predicted crowns"
+        }
+      ]
+    },
+    {
+      "type": "citation",
+      "span": "half",
+      "kicker": "05 // bibtex",
+      "title": "Cite",
+      "bibtex": "@article{cantu2026its,\n  title  = {Instance Segmentation, Not Semantics, Limits Individual Tree Detection in Dense ULS Point Clouds},\n  author = {Cant{\\'u} Olivares, Arturo and Cruz Cervantes, Diego Sebastian and Maldonado, Luis Fernando and Gudi{\\~n}o Lara, Jes{\\'u}s Gabriel and Cant{\\'o}n Enriquez, Daniel},\n  year   = {2026}\n}"
+    },
+    {
+      "type": "people",
+      "span": "half",
+      "kicker": "06 // team",
+      "title": "Authors",
+      "people": [
+        {
+          "name": "Arturo Cantú",
+          "handle": "Cantuuuu"
+        },
+        {
+          "name": "Diego Cruz",
+          "handle": "SebasCrucer"
+        },
+        {
+          "name": "Luis Maldonado",
+          "handle": "sphnxmaldo"
+        },
+        {
+          "name": "Gabriel Gudiño",
+          "handle": "Gabriels114"
+        }
+      ]
+    }
+  ]
+}
